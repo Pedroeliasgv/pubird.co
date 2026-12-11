@@ -57,7 +57,7 @@ const NextProject = ({ project }: NextProjectProps) => {
                               <div>
 
                 <p className="mb-6 text-[11px] uppercase tracking-[0.5em] text-white/45">
-                  {t.portfolio.nextProject}
+                  {t.projetos.nextProject}
                 </p>
 
                 <motion.h2
@@ -75,7 +75,7 @@ const NextProject = ({ project }: NextProjectProps) => {
                 </p>
 
                 <div className="mt-10 inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.4em] text-white/80 transition duration-300 group-hover:gap-5">
-                  <span>{t.portfolio.viewProject}</span>
+                  <span>{t.projetos.viewProject}</span>
 
                   <ArrowUpRight
                     size={18}

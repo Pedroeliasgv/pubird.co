@@ -9,18 +9,14 @@ import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-[#050505] text-white">
+    <div className="site-shell relative min-h-screen overflow-clip bg-[#050505] text-white">
       <Navbar />
 
-      <main>
+      <main className="relative z-10">
         <HeroSection />
-
         <SelectedWorksSection />
-
         <ShowreelSection />
-
         <AboutSection />
-
         <WhatWeDoSection />
       </main>
 

@@ -1,13 +1,13 @@
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ===========================================
-   Sequel Sans
-=========================================== */
+/* ==========================================
+   FONTES
+========================================== */
 
 @font-face {
   font-family: "Sequel Sans";
@@ -49,80 +49,86 @@
   font-display: swap;
 }
 
+/* ==========================================
+   IDENTIDADE VISUAL
+========================================== */
+
 @layer base {
   :root {
-    --background: 260 20% 6%;
+    color-scheme: dark;
+
+    --background: 0 0% 3%;
     --foreground: 0 0% 95%;
 
-    --card: 260 18% 10%;
+    --card: 0 0% 6%;
     --card-foreground: 0 0% 95%;
 
-    --popover: 260 18% 10%;
+    --popover: 0 0% 5%;
     --popover-foreground: 0 0% 95%;
 
-    --primary: 270 80% 60%;
-    --primary-foreground: 0 0% 100%;
-    --primary-glow: 280 90% 70%;
+    --primary: 0 0% 95%;
+    --primary-foreground: 0 0% 5%;
 
-    --secondary: 260 15% 15%;
-    --secondary-foreground: 0 0% 90%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 95%;
 
-    --muted: 260 12% 14%;
-    --muted-foreground: 260 10% 55%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 55%;
 
-    --accent: 270 60% 50%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 0 0% 18%;
+    --accent-foreground: 0 0% 95%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 260 15% 18%;
-    --input: 260 15% 18%;
-    --ring: 270 80% 60%;
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 0 0% 75%;
 
-    --radius: 0.75rem;
+    --radius: 0.2rem;
 
     --gradient-primary: linear-gradient(
       135deg,
-      hsl(270 80% 60%),
-      hsl(290 90% 65%)
+      #ffffff 0%,
+      #a1a1aa 50%,
+      #ffffff 100%
     );
 
     --gradient-hero: linear-gradient(
       180deg,
-      hsl(260 30% 10%) 0%,
-      hsl(270 40% 8%) 50%,
-      hsl(260 20% 6%) 100%
+      #080808 0%,
+      #050505 100%
     );
 
     --gradient-card: linear-gradient(
       135deg,
-      hsl(260 18% 12%),
-      hsl(260 18% 8%)
+      #111111,
+      #080808
     );
 
     --gradient-glow: radial-gradient(
       600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-      hsl(270 80% 60% / 0.06),
-      transparent 40%
+      rgba(255, 255, 255, 0.035),
+      transparent 45%
     );
 
-    --shadow-glow: 0 0 60px -10px hsl(270 80% 60% / 0.3);
-    --shadow-card: 0 4px 24px -4px hsl(0 0% 0% / 0.3);
+    --shadow-glow: 0 0 60px -20px rgba(255, 255, 255, 0.12);
+    --shadow-card: 0 4px 24px -4px rgba(0, 0, 0, 0.5);
 
-    --sidebar-background: 260 20% 6%;
+    --sidebar-background: 0 0% 4%;
     --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 270 80% 60%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 260 15% 15%;
+    --sidebar-primary: 0 0% 95%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 0 0% 12%;
     --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 260 15% 18%;
-    --sidebar-ring: 270 80% 60%;
+    --sidebar-border: 0 0% 16%;
+    --sidebar-ring: 0 0% 75%;
   }
 
   html {
     min-width: 0;
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -133,10 +139,12 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-background text-foreground antialiased;
     min-width: 0;
     margin: 0;
+    overflow-x: hidden;
     font-family: "Inter", system-ui, sans-serif;
+    background-color: #050505;
   }
 
   img,
@@ -175,9 +183,30 @@
   a {
     overflow-wrap: anywhere;
   }
+
+  ::selection {
+    color: #050505;
+    background: #ffffff;
+  }
 }
 
+/* ==========================================
+   TIPOGRAFIA
+========================================== */
+
 @layer utilities {
+  .font-display {
+    font-family: "Space Grotesk", "Inter", sans-serif;
+  }
+
+  .font-mono-ui {
+    font-family: "IBM Plex Mono", monospace;
+  }
+
+  .font-sequel {
+    font-family: "Sequel Sans", "Inter", sans-serif;
+  }
+
   .text-gradient {
     @apply bg-clip-text text-transparent;
     background-image: var(--gradient-primary);
@@ -236,6 +265,10 @@
   }
 }
 
+/* ==========================================
+   COMPONENTES GLOBAIS
+========================================== */
+
 @layer components {
   .section-container {
     @apply mx-auto w-full max-w-6xl px-5 sm:px-6 md:px-8;
@@ -247,9 +280,9 @@
     min-width: min(340px, calc(100vw - 3rem));
     min-height: 230px;
     padding: 2rem;
-    border-radius: 1.5rem;
-    border: 1px solid hsl(var(--border) / 0.4);
-    background: hsl(var(--card) / 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.2rem;
+    background: rgba(255, 255, 255, 0.025);
     backdrop-filter: blur(16px);
     display: flex;
     flex-direction: column;
@@ -264,23 +297,191 @@
   }
 
   .card-marquee:hover {
-    border-color: hsl(var(--primary) / 0.4);
-    background: hsl(var(--primary) / 0.1);
-    box-shadow: 0 0 40px hsl(270 80% 60% / 0.18);
-  }
-
-  @media (min-width: 768px) {
-    .card-marquee {
-      width: 460px;
-      min-width: 460px;
-      min-height: 270px;
-    }
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.045);
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.035);
   }
 }
 
-/* ===========================================
-   Animações
-=========================================== */
+@media (min-width: 768px) {
+  .card-marquee {
+    width: 460px;
+    min-width: 460px;
+    min-height: 270px;
+  }
+}
+
+/* ==========================================
+   ESTRUTURA DO SITE
+========================================== */
+
+.site-shell {
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(255, 255, 255, 0.025),
+      transparent 45%
+    ),
+    #050505;
+}
+
+.hero-section {
+  min-height: 100svh;
+  background-color: #050505;
+}
+
+.hero-section video {
+  height: 100%;
+  min-height: 100svh;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.62) contrast(1.12) saturate(0.78);
+  animation: hero-video-in 1.8s ease both;
+}
+
+.hero-overlay {
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.84) 0%,
+      rgba(0, 0, 0, 0.58) 40%,
+      rgba(0, 0, 0, 0.12) 100%
+    ),
+    linear-gradient(
+      0deg,
+      #050505 0%,
+      rgba(5, 5, 5, 0.15) 40%,
+      rgba(5, 5, 5, 0.18) 100%
+    );
+}
+
+.hero-vignette {
+  z-index: 1;
+  background: radial-gradient(
+    ellipse at 55% 40%,
+    transparent 20%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+}
+
+.hero-grid {
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.13;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent calc(25% - 0.5px),
+      rgba(255, 255, 255, 0.18) 25%,
+      transparent calc(25% + 0.5px)
+    ),
+    linear-gradient(
+      90deg,
+      transparent calc(75% - 0.5px),
+      rgba(255, 255, 255, 0.18) 75%,
+      transparent calc(75% + 0.5px)
+    );
+}
+
+.footer-grid {
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    );
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.contact-grid,
+.menu-grid {
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    );
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+/* ==========================================
+   CURSOR PERSONALIZADO
+========================================== */
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transition:
+    opacity 0.25s ease,
+    width 0.25s ease,
+    height 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+  margin: -17px 0 0 -17px;
+  will-change: transform;
+}
+
+.custom-cursor::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: white;
+  transform: translate(-50%, -50%);
+}
+
+.custom-cursor.is-visible {
+  opacity: 1;
+}
+
+.custom-cursor.is-active {
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border-color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body,
+  body * {
+    cursor: none !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor {
+    display: none;
+  }
+}
+
+/* ==========================================
+   ANIMAÇÕES
+========================================== */
 
 @keyframes marquee-scroll {
   from {
@@ -317,11 +518,11 @@
 @keyframes glow-pulse {
   0%,
   100% {
-    box-shadow: 0 0 25px hsl(var(--primary) / 0.18);
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.06);
   }
 
   50% {
-    box-shadow: 0 0 55px hsl(var(--primary) / 0.35);
+    box-shadow: 0 0 55px rgba(255, 255, 255, 0.12);
   }
 }
 
@@ -346,77 +547,75 @@
   }
 }
 
-@keyframes background-flow {
+@keyframes hero-video-in {
   from {
-    transform: scale(1) translateY(0);
-    opacity: 0.7;
+    opacity: 0;
+    transform: scale(1.06);
   }
 
   to {
-    transform: scale(1.08) translateY(-20px);
     opacity: 1;
+    transform: scale(1);
   }
 }
 
-/* ===========================================
-   Fundo
-=========================================== */
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background:
-    radial-gradient(
-      circle at 20% 20%,
-      hsl(var(--primary) / 0.1),
-      transparent 30%
-    ),
-    radial-gradient(
-      circle at 80% 10%,
-      rgba(168, 85, 247, 0.1),
-      transparent 28%
-    ),
-    radial-gradient(
-      circle at 50% 90%,
-      hsl(var(--primary) / 0.08),
-      transparent 35%
-    );
-  animation: background-flow 12s ease-in-out infinite alternate;
-}
-
-/* ===========================================
-   Scrollbar
-=========================================== */
+/* ==========================================
+   SCROLLBAR
+========================================== */
 
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: hsl(var(--background));
+  background: #070707;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--primary) / 0.7);
+  background: #343434;
   border-radius: 999px;
-  border: 2px solid hsl(var(--background));
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--primary));
+  background: #666666;
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: hsl(var(--primary) / 0.7) hsl(var(--background));
+  scrollbar-color: #343434 #070707;
 }
 
-/* ===========================================
-   Acessibilidade e dispositivos móveis
-=========================================== */
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 640px) {
+  .hero-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.72),
+        rgba(0, 0, 0, 0.24)
+      ),
+      linear-gradient(
+        0deg,
+        #050505 0%,
+        rgba(5, 5, 5, 0.12) 65%
+      );
+  }
+
+  .hero-section video {
+    object-position: 58% center;
+  }
+
+  .hero-grid {
+    opacity: 0.07;
+  }
+}
+
+/* ==========================================
+   ACESSIBILIDADE
+========================================== */
 
 @media (prefers-reduced-motion: reduce) {
   *,

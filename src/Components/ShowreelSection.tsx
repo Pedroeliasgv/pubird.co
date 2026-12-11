@@ -9,43 +9,51 @@ const ShowreelSection = () => {
   const isPortuguese = language === "pt";
 
   return (
-    <section className="relative w-full overflow-hidden bg-[#080808] py-20 sm:py-24 md:py-36">
-      <div className="mx-auto w-full max-w-[1800px] px-5 sm:px-8 md:px-12 lg:px-20">
+    <section className="relative w-full overflow-hidden bg-[#080808] py-24 sm:py-28 md:py-40">
+      {/* Background details */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute right-[-10%] top-[15%] h-[500px] w-[500px] rounded-full bg-white/[0.025] blur-[140px]" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      </div>
+
+      <div className="relative mx-auto w-full max-w-[1800px] px-5 sm:px-8 md:px-12 lg:px-20">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.8 }}
-          className="min-w-0"
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
-          {/* Heading */}
-          <div className="mb-9 flex min-w-0 flex-col justify-between gap-6 sm:mb-10 md:mb-14 md:flex-row md:items-end md:gap-10">
+          {/* Section heading */}
+          <div className="mb-10 flex flex-col justify-between gap-8 md:mb-16 md:flex-row md:items-end md:gap-12">
             <div className="min-w-0">
-              <p className="text-[9px] uppercase tracking-[0.3em] text-white/45 sm:text-[10px] sm:tracking-[0.45em] md:tracking-[0.55em]">
-                PUBIRD ORIGINAL FILM · 001
-              </p>
+              <div className="flex items-center gap-3">
+                <span className="h-px w-7 bg-white/60" />
+                <p className="font-mono-ui text-[9px] uppercase tracking-[0.25em] text-white/45 sm:text-[10px] sm:tracking-[0.35em]">
+                  PUBIRD ORIGINAL FILM · 001
+                </p>
+              </div>
 
-              <h2 className="mt-5 break-words font-sequel text-[clamp(3rem,12vw,6.25rem)] font-light leading-[0.9] tracking-[-0.065em] text-white sm:mt-6 md:text-7xl lg:text-[100px]">
+              <h2 className="mt-7 font-sequel text-[clamp(3.5rem,11vw,8rem)] font-light leading-[0.82] tracking-[-0.075em] text-white">
                 WE ARE
                 <br />
-                <span className="text-white/40">PUBIRD.</span>
+                <span className="text-white/30">PUBIRD.</span>
               </h2>
             </div>
 
-            <div className="w-full min-w-0 max-w-sm md:pb-2">
-              <p className="text-sm leading-6 text-white/55 sm:text-base sm:leading-relaxed">
+            <div className="w-full max-w-[340px] md:pb-2">
+              <p className="text-sm leading-7 text-white/55 sm:text-base">
                 {isPortuguese
                   ? "Mais do que o resultado final. Uma visão criativa, o processo e tudo o que acontece por trás de cada filme."
                   : "More than the final result. A creative vision, the process and everything behind every film."}
               </p>
 
-              <p className="mt-4 text-[9px] uppercase tracking-[0.22em] text-white/40 sm:text-[10px] sm:tracking-[0.3em]">
+              <p className="mt-6 font-mono-ui text-[9px] uppercase tracking-[0.25em] text-white/35 sm:text-[10px]">
                 THIS IS HOW WE SEE IT.
               </p>
             </div>
           </div>
 
-          {/* Showreel thumbnail */}
+          {/* Showreel */}
           <Link
             to="/showreel"
             aria-label={
@@ -53,8 +61,9 @@ const ShowreelSection = () => {
                 ? "Assistir ao showreel da Pubird"
                 : "Watch the Pubird showreel"
             }
-            className="group relative block aspect-video w-full min-w-0 overflow-hidden bg-[#151515]"
+            className="group relative block aspect-video w-full overflow-hidden border border-white/10 bg-[#111] outline-none focus-visible:ring-2 focus-visible:ring-white/70"
           >
+            {/* Thumbnail */}
             <img
               src="https://img.youtube.com/vi/AF4Y-mASgio/maxresdefault.jpg"
               alt="Showreel — Who is Pubird?"
@@ -64,53 +73,68 @@ const ShowreelSection = () => {
                 event.currentTarget.src =
                   "https://img.youtube.com/vi/AF4Y-mASgio/hqdefault.jpg";
               }}
-              className="absolute inset-0 h-full w-full max-w-none object-cover opacity-65 transition-[opacity,transform] duration-700 group-hover:opacity-80 motion-safe:group-hover:scale-[1.03]"
+              className="absolute inset-0 h-full w-full object-cover opacity-65 transition-all duration-1000 ease-out group-hover:scale-[1.035] group-hover:opacity-85"
             />
 
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/20" />
+            {/* Cinematic overlays */}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-black/30" />
+            <div className="pointer-events-none absolute inset-0 bg-black/10 transition-colors duration-700 group-hover:bg-black/0" />
+
+            {/* Top information */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between p-4 sm:p-6 md:p-9">
+              <span className="font-mono-ui text-[8px] uppercase tracking-[0.2em] text-white/65 sm:text-[9px] sm:tracking-[0.3em]">
+                PUBIRD PRESENTS
+              </span>
+
+              <span className="font-mono-ui text-[8px] tracking-[0.2em] text-white/50 sm:text-[9px]">
+                FILM Nº 001
+              </span>
+            </div>
 
             {/* Play button */}
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/60 bg-white/10 text-white backdrop-blur-sm transition duration-500 group-hover:scale-110 group-hover:bg-white group-hover:text-black sm:h-16 sm:w-16 md:h-24 md:w-24">
+              <div className="relative flex h-14 w-14 items-center justify-center rounded-full border border-white/60 bg-white/[0.08] text-white shadow-[0_0_50px_rgba(0,0,0,0.2)] backdrop-blur-md transition-all duration-500 group-hover:scale-110 group-hover:border-white group-hover:bg-white group-hover:text-black sm:h-20 sm:w-20 md:h-24 md:w-24">
                 <Play
-                  size={21}
+                  size={23}
                   fill="currentColor"
-                  className="ml-0.5 sm:h-6 sm:w-6 md:ml-1 md:h-8 md:w-8"
+                  className="ml-1 sm:h-7 sm:w-7 md:h-8 md:w-8"
                 />
+
+                <span className="absolute inset-[-9px] rounded-full border border-white/20 transition-all duration-700 group-hover:inset-[-15px] group-hover:border-white/40" />
               </div>
             </div>
 
-            {/* Thumbnail information */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:gap-4 sm:p-5 md:p-10">
-              <div className="min-w-0 flex-1">
-                <p className="text-[8px] uppercase tracking-[0.2em] text-white/70 sm:text-[9px] sm:tracking-[0.35em] md:text-[10px] md:tracking-[0.4em]">
-                  PUBIRD PRESENTS
+            {/* Bottom information */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-6 md:p-10">
+              <div className="min-w-0">
+                <p className="font-mono-ui text-[8px] uppercase tracking-[0.2em] text-white/55 sm:text-[9px] sm:tracking-[0.35em]">
+                  {isPortuguese ? "NOSSA IDENTIDADE" : "OUR IDENTITY"}
                 </p>
 
-                <h3 className="mt-2 break-words font-sequel text-[clamp(0.85rem,4vw,1.875rem)] font-light leading-tight tracking-[-0.03em] text-white sm:mt-3 md:text-3xl lg:text-5xl">
+                <h3 className="mt-2 font-sequel text-[clamp(1.2rem,5vw,3.8rem)] font-light leading-none tracking-[-0.055em] text-white">
                   WHO IS PUBIRD?!
                 </h3>
               </div>
 
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/40 text-white transition-colors duration-300 group-hover:border-white group-hover:bg-white group-hover:text-black sm:h-10 sm:w-10 md:h-11 md:w-11">
-                <ArrowUpRight size={17} className="sm:h-5 sm:w-5" />
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/40 text-white transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:border-white group-hover:bg-white group-hover:text-black sm:h-11 sm:w-11">
+                <ArrowUpRight size={19} />
               </div>
             </div>
           </Link>
 
           {/* Caption */}
-          <div className="mt-4 flex min-w-0 flex-col justify-between gap-2 text-[8px] uppercase tracking-[0.18em] text-white/40 sm:mt-5 sm:flex-row sm:items-center sm:gap-4 sm:text-[9px] sm:tracking-[0.25em]">
-            <span className="max-w-full">
+          <div className="mt-5 flex flex-col justify-between gap-3 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:gap-5">
+            <p className="font-mono-ui text-[8px] uppercase tracking-[0.2em] text-white/35 sm:text-[9px] sm:tracking-[0.25em]">
               {isPortuguese
                 ? "Uma produção original Pubird"
                 : "An original Pubird production"}
-            </span>
+            </p>
 
-            <span className="max-w-full">
+            <p className="font-mono-ui text-[8px] uppercase tracking-[0.2em] text-white/35 sm:text-[9px] sm:tracking-[0.25em]">
               {isPortuguese
                 ? "Assista ao filme completo ↗"
                 : "Watch the full film ↗"}
-            </span>
+            </p>
           </div>
         </motion.div>
       </div>
