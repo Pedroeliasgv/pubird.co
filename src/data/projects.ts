@@ -1,3 +1,4 @@
+
 export const projects = [
   {
     slug: "carhaus",
@@ -15,20 +16,8 @@ export const projects = [
       pt: "Um filme cinematográfico criado para destacar luxo, performance e a emoção presente em cada detalhe.",
     },
     services: {
-      en: [
-        "Creative Direction",
-        "Production",
-        "Cinematography",
-        "Editing",
-        "Color Grading",
-      ],
-      pt: [
-        "Direção Criativa",
-        "Produção",
-        "Direção de Fotografia",
-        "Edição",
-        "Color Grading",
-      ],
+      en: ["Creative Direction", "Production", "Cinematography", "Editing", "Color Grading"],
+      pt: ["Direção Criativa", "Produção", "Direção de Fotografia", "Edição", "Color Grading"],
     },
   },
 
@@ -48,18 +37,30 @@ export const projects = [
       pt: "Um filme publicitário premium focado na elegância, performance e identidade visual da marca BMW.",
     },
     services: {
-      en: [
-        "Creative Direction",
-        "Production",
-        "Editing",
-        "Color Grading",
-      ],
-      pt: [
-        "Direção Criativa",
-        "Produção",
-        "Edição",
-        "Color Grading",
-      ],
+      en: ["Creative Direction", "Production", "Editing", "Color Grading"],
+      pt: ["Direção Criativa", "Produção", "Edição", "Color Grading"],
+    },
+  },
+
+  {
+    slug: "seadoo-senna-breno-bezinelli",
+    title: "Sea-Doo Senna W/ Breno Bezinelli",
+    client: "Sea-Doo",
+    year: 2026,
+    category: {
+      en: "Watercraft Film",
+      pt: "Filme Náutico",
+    },
+    video: "",
+    youtubeId: "69zOocuX1xY",
+    thumbnail: "/images/seadoo-senna-cover.jpg",
+    description: {
+      en: "A cinematic watercraft production featuring Breno Bezinelli and Sea-Doo, capturing performance, movement and the freedom of the water.",
+      pt: "Uma produção cinematográfica com Breno Bezinelli e Sea-Doo, destacando performance, movimento e a liberdade sobre a água.",
+    },
+    services: {
+      en: ["Production", "Cinematography", "Editing", "Color Grading"],
+      pt: ["Produção", "Direção de Fotografia", "Edição", "Color Grading"],
     },
   },
 
