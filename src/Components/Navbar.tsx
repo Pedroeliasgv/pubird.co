@@ -93,11 +93,36 @@ const Navbar = () => {
     "text-white after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:bg-white/80";
 
   const mobileLinks = [
-    { label: language === "pt" ? "Projetos" : "Projects", type: "route", to: "/projetos" },
-    { label: "WHO IS PUBIRD?!", type: "route", to: "/who-is-pubird" },
-    { label: t.navbar.about, type: "section", to: "about" },
-    { label: t.navbar.services, type: "section", to: "services" },
-    { label: t.navbar.contact, type: "route", to: "/contact" },
+    {
+      label: language === "pt" ? "Projetos" : "Projects",
+      type: "route",
+      to: "/projetos",
+    },
+    {
+      label: "WHO IS PUBIRD?!",
+      type: "route",
+      to: "/who-is-pubird",
+    },
+    {
+      label: t.navbar.about,
+      type: "section",
+      to: "about",
+    },
+    {
+      label: t.navbar.services,
+      type: "section",
+      to: "services",
+    },
+    {
+      label: language === "pt" ? "Parceiros" : "Partners",
+      type: "section",
+      to: "partners",
+    },
+    {
+      label: t.navbar.contact,
+      type: "route",
+      to: "/contact",
+    },
   ];
 
   return (
@@ -163,6 +188,14 @@ const Navbar = () => {
               className={navLinkClass}
             >
               {t.navbar.services}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollToSection("partners")}
+              className={navLinkClass}
+            >
+              {language === "pt" ? "Parceiros" : "Partners"}
             </button>
 
             <Link

@@ -5,6 +5,7 @@ import SelectedWorksSection from "@/components/SelectedWorksSection";
 import ShowreelSection from "@/components/ShowreelSection";
 import AboutSection from "@/components/AboutSection";
 import WhatWeDoSection from "@/components/WhatWeDoSection";
+import PartnersSection from "@/components/PartnersSection";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -18,6 +19,7 @@ const Index = () => {
         <ShowreelSection />
         <AboutSection />
         <WhatWeDoSection />
+        <PartnersSection />
       </main>
 
       <Footer />
